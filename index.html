@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: #f3c9cf;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.card {
+  background: #fff;
+  width: 360px;
+  padding: 30px 20px 40px;
+  border-radius: 20px;
+  text-align: center;
+  position: relative;
+}
+
+.cat {
+  font-size: 70px;
+}
+
+h1 {
+  font-size: 20px;
+  margin: 10px 0 25px;
+}
+
+.buttons {
+  position: relative;
+  height: 80px;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 10px 26px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#no {
+  position: absolute;
+  background: #eee;
+  color: black;
+  border: none;
+  padding: 10px 26px;
+  border-radius: 30px;
+  font-size: 16px;
+}
+
+.note {
+  font-size: 12px;
+  margin-top: 20px;
+  color: #555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <div class="cat">😺💗</div>
+  <h1 id="question"></h1>
+
+  <div class="buttons" id="box">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+
+  <div class="note">"No" seems a bit shy 😈</div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name") || "Jaanu,";
+
+document.getElementById("question").innerText =
+ name + " will you be my valentine?";
+
+const noBtn = document.getElementById("no");
+const box = document.getElementById("box");
+
+let x = Math.random() * 200;
+let y = Math.random() * 40;
+
+/* SLOWED DOWN SPEED */
+let dx = (Math.random() * 0.8 + 0.5) * (Math.random() < 0.5 ? -1 : 1);
+let dy = (Math.random() * 0.8 + 0.5) * (Math.random() < 0.5 ? -1 : 1);
+
+function moveNo() {
+  const w = box.clientWidth - noBtn.offsetWidth;
+  const h = box.clientHeight - noBtn.offsetHeight;
+
+  x += dx;
+  y += dy;
+
+  if (x <= 0 || x >= w) dx = -dx;
+  if (y <= 0 || y >= h) dy = -dy;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  requestAnimationFrame(moveNo);
+}
+moveNo();
+
+document.getElementById("yes").onclick = () => {
+  document.getElementById("card").innerHTML = `
+    <div class="cat">😺💗</div>
+    <h1>${name} will you be my valentine?</h1>
+    <h2>YAY, I knew it!!! 🎉</h2>
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" width="250">
+  `;
+};
+</script>
+
+</body>
+</html>
